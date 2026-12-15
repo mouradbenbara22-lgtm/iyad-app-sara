@@ -350,6 +350,84 @@
       background-color: #f8fafc !important;
       color: #0f172a !important;
     }
+  
+    /* === نظام إدارة أسماء التلاميذ (تعديل / استبدال / ترتيب / حذف آمن مع تراجع) === */
+    .iyad-student-name-cell {
+      cursor: pointer;
+    }
+    .iyad-student-name-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 155px;
+    }
+    .iyad-student-name-text {
+      flex: 1;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .iyad-edit-student-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fcd34d;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .iyad-edit-student-btn:hover {
+      background: rgba(251, 191, 36, 0.3);
+      border-color: #fbbf24;
+      transform: scale(1.08);
+    }
+    body.light-mode .iyad-edit-student-btn {
+      background: #fef3c7 !important;
+      border-color: #d97706 !important;
+      color: #92400e !important;
+    }
+    body.light-mode .iyad-edit-student-btn:hover {
+      background: #fde68a !important;
+    }
+    body.light-mode #student-roster-manager-modal .iyad-modal-card,
+    body.light-mode #student-quick-edit-modal .iyad-modal-card,
+    body.light-mode #student-safe-delete-modal .iyad-modal-card {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #10b981 !important;
+    }
+    body.light-mode #student-roster-manager-modal .iyad-subpanel,
+    body.light-mode #student-quick-edit-modal .iyad-subpanel,
+    body.light-mode #student-safe-delete-modal .iyad-subpanel {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.light-mode #student-roster-manager-modal input,
+    body.light-mode #student-roster-manager-modal select,
+    body.light-mode #student-quick-edit-modal input,
+    body.light-mode #student-quick-edit-modal select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+    #iyad-undo-delete-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      max-width: min(94vw, 640px);
+      width: auto;
+    }
   </style>
 <style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.top-0{top:0px}.bottom-0{bottom:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mb-0\.5{margin-bottom:0.125rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-2{margin-top:0.5rem}.-mt-5{margin-top:-1.25rem}.mt-6{margin-top:1.5rem}.mb-1\.5{margin-bottom:0.375rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-2{height:0.5rem}.h-6{height:1.5rem}.h-full{height:100%}.h-60{height:15rem}.h-1\.5{height:0.375rem}.max-h-56{max-height:14rem}.max-h-64{max-height:16rem}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.max-h-80{max-height:20rem}.max-h-\[90vh\]{max-height:90vh}.min-h-\[46px\]{min-height:46px}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2\.5{width:0.625rem}.w-20{width:5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.w-14{width:3.5rem}.w-16{width:4rem}.w-44{width:11rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.min-w-0{min-width:0px}.min-w-\[160px\]{min-width:160px}.min-w-\[220px\]{min-width:220px}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-3\.5{gap:0.875rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-emerald-900\/50 > :not([hidden]) ~ :not([hidden]){border-color:rgb(6 78 59 / 0.5)}.divide-emerald-900\/60 > :not([hidden]) ~ :not([hidden]){border-color:rgb(6 78 59 / 0.6)}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-400\/50{border-color:rgb(251 191 36 / 0.5)}.border-amber-400\/60{border-color:rgb(251 191 36 / 0.6)}.border-amber-500\/50{border-color:rgb(245 158 11 / 0.5)}.border-amber-500\/60{border-color:rgb(245 158 11 / 0.6)}.border-blue-500\/50{border-color:rgb(59 130 246 / 0.5)}.border-cyan-500\/40{border-color:rgb(6 182 212 / 0.4)}.border-cyan-500\/50{border-color:rgb(6 182 212 / 0.5)}.border-cyan-600\/50{border-color:rgb(8 145 178 / 0.5)}.border-emerald-300\/50{border-color:rgb(110 231 183 / 0.5)}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-emerald-400\/50{border-color:rgb(52 211 153 / 0.5)}.border-emerald-400\/60{border-color:rgb(52 211 153 / 0.6)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-emerald-500\/50{border-color:rgb(16 185 129 / 0.5)}.border-emerald-500\/60{border-color:rgb(16 185 129 / 0.6)}.border-emerald-600\/50{border-color:rgb(5 150 105 / 0.5)}.border-emerald-700\/50{border-color:rgb(4 120 87 / 0.5)}.border-emerald-700\/60{border-color:rgb(4 120 87 / 0.6)}.border-emerald-800\/60{border-color:rgb(6 95 70 / 0.6)}.border-emerald-800\/70{border-color:rgb(6 95 70 / 0.7)}.border-indigo-500\/40{border-color:rgb(99 102 241 / 0.4)}.border-indigo-500\/50{border-color:rgb(99 102 241 / 0.5)}.border-purple-400\/50{border-color:rgb(192 132 252 / 0.5)}.border-purple-400\/60{border-color:rgb(192 132 252 / 0.6)}.border-purple-500\/50{border-color:rgb(168 85 247 / 0.5)}.border-rose-400\/60{border-color:rgb(251 113 133 / 0.6)}.border-rose-500\/50{border-color:rgb(244 63 94 / 0.5)}.border-rose-600\/50{border-color:rgb(225 29 72 / 0.5)}.border-teal-500\/50{border-color:rgb(20 184 166 / 0.5)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-amber-400\/70{border-color:rgb(251 191 36 / 0.7)}.border-amber-400\/80{border-color:rgb(251 191 36 / 0.8)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-400\/70{border-color:rgb(34 211 238 / 0.7)}.border-cyan-500\/70{border-color:rgb(6 182 212 / 0.7)}.border-cyan-600\/40{border-color:rgb(8 145 178 / 0.4)}.border-cyan-600\/60{border-color:rgb(8 145 178 / 0.6)}.border-cyan-600\/70{border-color:rgb(8 145 178 / 0.7)}.border-cyan-700{--tw-border-opacity:1;border-color:rgb(14 116 144 / var(--tw-border-opacity, 1))}.border-cyan-700\/50{border-color:rgb(14 116 144 / 0.5)}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.border-emerald-400\/70{border-color:rgb(52 211 153 / 0.7)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-emerald-600\/60{border-color:rgb(5 150 105 / 0.6)}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(4 120 87 / var(--tw-border-opacity, 1))}.border-emerald-700\/70{border-color:rgb(4 120 87 / 0.7)}.border-emerald-700\/80{border-color:rgb(4 120 87 / 0.8)}.border-emerald-800{--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.border-emerald-800\/50{border-color:rgb(6 95 70 / 0.5)}.border-emerald-800\/80{border-color:rgb(6 95 70 / 0.8)}.border-indigo-400{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.border-indigo-400\/70{border-color:rgb(129 140 248 / 0.7)}.border-indigo-700{--tw-border-opacity:1;border-color:rgb(67 56 202 / var(--tw-border-opacity, 1))}.border-purple-400{--tw-border-opacity:1;border-color:rgb(192 132 252 / var(--tw-border-opacity, 1))}.border-purple-500\/40{border-color:rgb(168 85 247 / 0.4)}.border-purple-500\/60{border-color:rgb(168 85 247 / 0.6)}.border-purple-700\/40{border-color:rgb(126 34 206 / 0.4)}.border-purple-700\/50{border-color:rgb(126 34 206 / 0.5)}.border-rose-600\/60{border-color:rgb(225 29 72 / 0.6)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-teal-400{--tw-border-opacity:1;border-color:rgb(45 212 191 / var(--tw-border-opacity, 1))}.border-teal-700{--tw-border-opacity:1;border-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.border-emerald-500\/70{border-color:rgb(16 185 129 / 0.7)}.border-emerald-600\/70{border-color:rgb(5 150 105 / 0.7)}.border-emerald-900\/80{border-color:rgb(6 78 59 / 0.8)}.border-indigo-700\/70{border-color:rgb(67 56 202 / 0.7)}.border-emerald-400\/80{border-color:rgb(52 211 153 / 0.8)}.border-emerald-900\/60{border-color:rgb(6 78 59 / 0.6)}.bg-\[\#03151d\]{--tw-bg-opacity:1;background-color:rgb(3 21 29 / var(--tw-bg-opacity, 1))}.bg-\[\#031820\]{--tw-bg-opacity:1;background-color:rgb(3 24 32 / var(--tw-bg-opacity, 1))}.bg-\[\#041d24\]{--tw-bg-opacity:1;background-color:rgb(4 29 36 / var(--tw-bg-opacity, 1))}.bg-\[\#04242c\]{--tw-bg-opacity:1;background-color:rgb(4 36 44 / var(--tw-bg-opacity, 1))}.bg-\[\#06232d\]{--tw-bg-opacity:1;background-color:rgb(6 35 45 / var(--tw-bg-opacity, 1))}.bg-\[\#072936\]{--tw-bg-opacity:1;background-color:rgb(7 41 54 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-950\/60{background-color:rgb(69 26 3 / 0.6)}.bg-amber-950\/70{background-color:rgb(69 26 3 / 0.7)}.bg-black\/30{background-color:rgb(0 0 0 / 0.3)}.bg-black\/35{background-color:rgb(0 0 0 / 0.35)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178 / var(--tw-bg-opacity, 1))}.bg-cyan-950{--tw-bg-opacity:1;background-color:rgb(8 51 68 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-emerald-800{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(6 78 59 / var(--tw-bg-opacity, 1))}.bg-emerald-950{--tw-bg-opacity:1;background-color:rgb(2 44 34 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/70{background-color:rgb(2 44 34 / 0.7)}.bg-emerald-950\/80{background-color:rgb(2 44 34 / 0.8)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-purple-950\/70{background-color:rgb(59 7 100 / 0.7)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-rose-900{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.bg-rose-950{--tw-bg-opacity:1;background-color:rgb(76 5 25 / var(--tw-bg-opacity, 1))}.bg-rose-950\/70{background-color:rgb(76 5 25 / 0.7)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-\[\#022c22\]{--tw-bg-opacity:1;background-color:rgb(2 44 34 / var(--tw-bg-opacity, 1))}.bg-\[\#041820\]{--tw-bg-opacity:1;background-color:rgb(4 24 32 / var(--tw-bg-opacity, 1))}.bg-\[\#042f2e\]{--tw-bg-opacity:1;background-color:rgb(4 47 46 / var(--tw-bg-opacity, 1))}.bg-\[\#047857\]{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-\[\#062c38\]{--tw-bg-opacity:1;background-color:rgb(6 44 56 / var(--tw-bg-opacity, 1))}.bg-\[\#064e3b\]{--tw-bg-opacity:1;background-color:rgb(6 78 59 / var(--tw-bg-opacity, 1))}.bg-\[\#064e3b\]\/60{background-color:rgb(6 78 59 / 0.6)}.bg-\[\#07242e\]{--tw-bg-opacity:1;background-color:rgb(7 36 46 / var(--tw-bg-opacity, 1))}.bg-\[\#083344\]{--tw-bg-opacity:1;background-color:rgb(8 51 68 / var(--tw-bg-opacity, 1))}.bg-\[\#0e7490\]{--tw-bg-opacity:1;background-color:rgb(14 116 144 / var(--tw-bg-opacity, 1))}.bg-\[\#0f4c5c\]{--tw-bg-opacity:1;background-color:rgb(15 76 92 / var(--tw-bg-opacity, 1))}.bg-\[\#155e75\]{--tw-bg-opacity:1;background-color:rgb(21 94 117 / var(--tw-bg-opacity, 1))}.bg-\[\#3b0a1e\]{--tw-bg-opacity:1;background-color:rgb(59 10 30 / var(--tw-bg-opacity, 1))}.bg-\[\#4c0519\]\/70{background-color:rgb(76 5 25 / 0.7)}.bg-\[\#881337\]{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.bg-amber-400\/20{background-color:rgb(251 191 36 / 0.2)}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(69 26 3 / var(--tw-bg-opacity, 1))}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-black\/90{background-color:rgb(0 0 0 / 0.9)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.bg-cyan-700{--tw-bg-opacity:1;background-color:rgb(14 116 144 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/90{background-color:rgb(2 44 34 / 0.9)}.bg-purple-700{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-teal-800{--tw-bg-opacity:1;background-color:rgb(17 94 89 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-\[\#041f29\]\/95{background-color:rgb(4 31 41 / 0.95)}.bg-cyan-900{--tw-bg-opacity:1;background-color:rgb(22 78 99 / var(--tw-bg-opacity, 1))}.bg-rose-800{--tw-bg-opacity:1;background-color:rgb(159 18 57 / var(--tw-bg-opacity, 1))}.bg-amber-950\/40{background-color:rgb(69 26 3 / 0.4)}.bg-amber-950\/50{background-color:rgb(69 26 3 / 0.5)}.bg-emerald-950\/40{background-color:rgb(2 44 34 / 0.4)}.bg-emerald-950\/50{background-color:rgb(2 44 34 / 0.5)}.bg-rose-950\/30{background-color:rgb(76 5 25 / 0.3)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-\[\#041f29\]{--tw-gradient-from:#041f29 var(--tw-gradient-from-position);--tw-gradient-to:rgb(4 31 41 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#04242c\]{--tw-gradient-from:#04242c var(--tw-gradient-from-position);--tw-gradient-to:rgb(4 36 44 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#06332b\]{--tw-gradient-from:#06332b var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 51 43 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#06332c\]{--tw-gradient-from:#06332c var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 51 44 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#06382c\]{--tw-gradient-from:#06382c var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 56 44 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#064e3b\]{--tw-gradient-from:#064e3b var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 78 59 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#072a38\]{--tw-gradient-from:#072a38 var(--tw-gradient-from-position);--tw-gradient-to:rgb(7 42 56 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#3b0a1e\]{--tw-gradient-from:#3b0a1e var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 10 30 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 191 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-600{--tw-gradient-from:#9333ea var(--tw-gradient-from-position);--tw-gradient-to:rgb(147 51 234 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#06312a\]{--tw-gradient-from:#06312a var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 49 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1e1b4b\]{--tw-gradient-from:#1e1b4b var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 27 75 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-teal-600{--tw-gradient-from:#0d9488 var(--tw-gradient-from-position);--tw-gradient-to:rgb(13 148 136 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#06332b\]{--tw-gradient-to:rgb(6 51 43 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #06332b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#06382e\]{--tw-gradient-to:rgb(6 56 46 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #06382e var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#072633\]{--tw-gradient-to:rgb(7 38 51 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #072633 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#0e7490\]{--tw-gradient-to:rgb(14 116 144 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0e7490 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#06312a\]{--tw-gradient-to:rgb(6 49 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #06312a var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#072936\]{--tw-gradient-to:rgb(7 41 54 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #072936 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#0f4c5c\]{--tw-gradient-to:rgb(15 76 92 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f4c5c var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#04151d\]{--tw-gradient-to:#04151d var(--tw-gradient-to-position)}.to-\[\#041b24\]{--tw-gradient-to:#041b24 var(--tw-gradient-to-position)}.to-\[\#041e26\]{--tw-gradient-to:#041e26 var(--tw-gradient-to-position)}.to-\[\#04211b\]{--tw-gradient-to:#04211b var(--tw-gradient-to-position)}.to-\[\#04242c\]{--tw-gradient-to:#04242c var(--tw-gradient-to-position)}.to-\[\#1f0611\]{--tw-gradient-to:#1f0611 var(--tw-gradient-to-position)}.to-\[\#2b0917\]{--tw-gradient-to:#2b0917 var(--tw-gradient-to-position)}.to-\[\#2c0816\]{--tw-gradient-to:#2c0816 var(--tw-gradient-to-position)}.to-\[\#9f1239\]{--tw-gradient-to:#9f1239 var(--tw-gradient-to-position)}.to-cyan-700{--tw-gradient-to:#0e7490 var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-teal-400{--tw-gradient-to:#2dd4bf var(--tw-gradient-to-position)}.to-yellow-500{--tw-gradient-to:#eab308 var(--tw-gradient-to-position)}.to-\[\#041d24\]{--tw-gradient-to:#041d24 var(--tw-gradient-to-position)}.to-\[\#2c0918\]{--tw-gradient-to:#2c0918 var(--tw-gradient-to-position)}.to-\[\#881337\]{--tw-gradient-to:#881337 var(--tw-gradient-to-position)}.to-cyan-600{--tw-gradient-to:#0891b2 var(--tw-gradient-to-position)}.to-emerald-600{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.to-amber-400{--tw-gradient-to:#fbbf24 var(--tw-gradient-to-position)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-0\.5{padding:0.125rem}.p-2{padding:0.5rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-1{padding-bottom:0.25rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-2\.5{padding-top:0.625rem}.pb-2{padding-bottom:0.5rem}.pr-2{padding-right:0.5rem}.pr-4{padding-right:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pr-1{padding-right:0.25rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[8px\]{font-size:8px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.text-cyan-200\/70{color:rgb(165 243 252 / 0.7)}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-100\/90{color:rgb(209 250 229 / 0.9)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-200\/70{color:rgb(167 243 208 / 0.7)}.text-emerald-200\/90{color:rgb(167 243 208 / 0.9)}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255 / var(--tw-text-opacity, 1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-rose-200\/80{color:rgb(254 205 211 / 0.8)}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-cyan-100{--tw-text-opacity:1;color:rgb(207 250 254 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-rose-100{--tw-text-opacity:1;color:rgb(255 228 230 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-emerald-300\/80{color:rgb(110 231 183 / 0.8)}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-emerald-400\/70{--tw-ring-color:rgb(52 211 153 / 0.7)}.ring-emerald-200{--tw-ring-opacity:1;--tw-ring-color:rgb(167 243 208 / var(--tw-ring-opacity, 1))}.ring-amber-400\/50{--tw-ring-color:rgb(251 191 36 / 0.5)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-emerald-600 *::selection{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-emerald-600::selection{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-900\/60:hover{background-color:rgb(120 53 15 / 0.6)}.hover\:bg-amber-950\/80:hover{background-color:rgb(69 26 3 / 0.8)}.hover\:bg-blue-950\/80:hover{background-color:rgb(23 37 84 / 0.8)}.hover\:bg-cyan-500:hover{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-900:hover{--tw-bg-opacity:1;background-color:rgb(6 78 59 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-900\/70:hover{background-color:rgb(6 78 59 / 0.7)}.hover\:bg-emerald-950\/80:hover{background-color:rgb(2 44 34 / 0.8)}.hover\:bg-indigo-900\/70:hover{background-color:rgb(49 46 129 / 0.7)}.hover\:bg-indigo-950\/80:hover{background-color:rgb(30 27 75 / 0.8)}.hover\:bg-purple-500:hover{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-900\/60:hover{background-color:rgb(88 28 135 / 0.6)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-800:hover{--tw-bg-opacity:1;background-color:rgb(159 18 57 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900\/70:hover{background-color:rgb(136 19 55 / 0.7)}.hover\:bg-rose-950\/80:hover{background-color:rgb(76 5 25 / 0.8)}.hover\:bg-teal-900\/60:hover{background-color:rgb(19 78 74 / 0.6)}.hover\:bg-teal-950\/80:hover{background-color:rgb(4 47 46 / 0.8)}.hover\:bg-\[\#041d29\]:hover{--tw-bg-opacity:1;background-color:rgb(4 29 41 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-400\/30:hover{background-color:rgb(251 191 36 / 0.3)}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-400:hover{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-600:hover{--tw-bg-opacity:1;background-color:rgb(8 145 178 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-800:hover{--tw-bg-opacity:1;background-color:rgb(21 94 117 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-600:hover{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-900\/50:hover{background-color:rgb(88 28 135 / 0.5)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-700:hover{--tw-bg-opacity:1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-950\/40:hover{background-color:rgb(2 44 34 / 0.4)}.hover\:bg-teal-900\/50:hover{background-color:rgb(19 78 74 / 0.5)}.hover\:from-amber-300:hover{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgb(252 211 77 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-emerald-500:hover{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-purple-500:hover{--tw-gradient-from:#a855f7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(168 85 247 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-emerald-400:hover{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-indigo-500:hover{--tw-gradient-from:#6366f1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(99 102 241 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-teal-500:hover{--tw-gradient-from:#14b8a6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(20 184 166 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:h-14{height:3.5rem}.sm\:w-14{width:3.5rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}</style><style>* { box-sizing: border-box; }
 body { font-family: Cairo, system-ui, -apple-system, sans-serif; background: radial-gradient(circle at right top, rgb(6, 52, 44) 0%, rgb(5, 34, 46) 50%, rgb(3, 21, 29) 100%); color: rgb(236, 253, 245); margin: 0px; padding: 0px; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
@@ -10203,6 +10281,7 @@ body.light-mode .cs-bar-track { background: rgb(226, 232, 240); }
         <div class="flex items-center gap-2 flex-wrap">
           <select id="attendance-class-select" onchange="renderAttendanceClassTable(this.value)" class="bg-[#041d24] border border-emerald-500 text-amber-300 font-black rounded-xl px-2.5 py-1 text-xs"><option value="1-sci-7">1 ع 7 (1S7) — أولى ثانوي ج م علوم وتكنولوجيا 7</option><option value="1-lit-2">1 آ 2 (1L2) — أولى ثانوي ج م آداب 2</option><option value="1-lit-3">1 آ 3 (1L3) — أولى ثانوي ج م آداب 3</option><option value="2-math">2 رياضيات (2M) — ثانية ثانوي رياضيات</option><option value="2-sci-1">2 ع 1 (2S1) — ثانية ثانوي علوم تجريبية 1</option><option value="2-sci-3">2 ع 3 (2S3) — ثانية ثانوي علوم تجريبية 3</option><option value="2-sci-4">2 ع 4 (2S4) — ثانية ثانوي علوم تجريبية 4</option></select>
           <button type="button" onclick="openExcelImportModal()" class="px-2.5 py-1 rounded-xl text-xs font-black bg-amber-500 text-slate-950">📥 استيراد إكسل</button>
+          <button type="button" onclick="openStudentRosterManagerModal(document.getElementById('attendance-class-select')?.value)" class="px-2.5 py-1 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 shadow flex items-center gap-1"><span>👥</span><span>إدارة الأسماء</span></button>
           <button type="button" onclick="openAddStudentModal()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-700 text-white">➕ تلميذ</button>
           <button type="button" onclick="clearCurrentAttendanceRegister()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-900 text-white">🗑️ مسح</button>
           <button type="button" onclick="openPrintPreviewModal('attendance')" class="px-3 py-1 rounded-xl text-xs font-black bg-emerald-500 text-slate-950">🖨️ معاينة A4</button>
@@ -10642,6 +10721,9 @@ body.light-mode .cs-bar-track { background: rgb(226, 232, 240); }
           </button>
           <button type="button" onclick="openSmartScannerModal()" class="px-3 py-1 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 to-rose-600 text-white shadow-lg flex items-center gap-1">
             <span>📷</span><span>ماسح الكشف</span>
+          </button>
+          <button type="button" onclick="openStudentRosterManagerModal(document.getElementById('gradebook-class-select')?.value)" class="px-3 py-1 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 shadow-lg flex items-center gap-1">
+            <span>👥</span><span>إدارة الأسماء</span>
           </button>
           <button type="button" onclick="openAddStudentModal()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-700 text-white">➕ تلميذ</button>
           <button type="button" onclick="clearCurrentGradebookRegister()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-900 text-white">🗑️ مسح</button>
@@ -13146,6 +13228,194 @@ body.light-mode .cs-bar-track { background: rgb(226, 232, 240); }
     </div>
   </div>
 
+  <!-- نافذة التعديل السريع / استبدال تلميذ مكان تلميذ -->
+  <div id="student-quick-edit-modal" class="no-print fixed inset-0 z-[70] bg-black/80 hidden items-center justify-center p-4">
+    <div class="iyad-modal-card bg-[#06232d] border-2 border-amber-400 rounded-3xl max-w-lg w-full p-5 text-xs space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-emerald-800/80 pb-2.5">
+        <div>
+          <h3 class="text-sm font-black text-amber-300 flex items-center gap-1.5"><span>✏️</span><span>تعديل اسم التلميذ أو استبداله</span></h3>
+          <p id="sqe-context-subtitle" class="text-[11px] text-emerald-300 mt-0.5">القسم — التلميذ</p>
+        </div>
+        <button type="button" onclick="closeStudentQuickEditModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-white font-bold hover:bg-rose-700">✕</button>
+      </div>
+
+      <input type="hidden" id="sqe-class-id" value="">
+      <input type="hidden" id="sqe-student-id" value="">
+
+      <div class="iyad-subpanel bg-[#041922] border border-emerald-700/60 rounded-2xl p-3 space-y-2">
+        <div class="text-[11px] font-black text-cyan-300">نوع العملية:</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <label class="flex items-start gap-2 p-2 rounded-xl border border-emerald-600/70 bg-emerald-950/30 cursor-pointer">
+            <input type="radio" name="sqe-mode" id="sqe-mode-rename" value="rename" checked onchange="toggleSqeModeUI()" class="mt-0.5 accent-emerald-400">
+            <span>
+              <strong class="block text-emerald-300">تصحيح / تعديل الاسم فقط</strong>
+              <span class="text-[10px] text-slate-300">يحافظ بنسبة 100% على جميع النقاط والمواظبة عبر الفصول الثلاثة (T1, T2, T3).</span>
+            </span>
+          </label>
+          <label class="flex items-start gap-2 p-2 rounded-xl border border-amber-500/60 bg-amber-950/20 cursor-pointer">
+            <input type="radio" name="sqe-mode" id="sqe-mode-replace" value="replace" onchange="toggleSqeModeUI()" class="mt-0.5 accent-amber-400">
+            <span>
+              <strong class="block text-amber-300">استبدال تلميذ مكان تلميذ</strong>
+              <span class="text-[10px] text-slate-300">تبديل التلميذ في نفس الرتبة مع خيار الاحتفاظ بالنقاط أو تصفير نقاطه فقط.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label for="sqe-fullname-input" class="block text-[11px] font-black text-emerald-200 mb-1">اللقب والاسم الكامل (مثال: بوزيد عبد الحميد):</label>
+          <input type="text" id="sqe-fullname-input" oninput="syncSqeSplitFieldsFromFullName()" placeholder="اكتب اللقب والاسم الكامل..." class="w-full bg-[#031820] border border-emerald-600 rounded-xl px-3 py-2 text-white font-black text-sm focus:border-amber-400 outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="sqe-lastname-input" class="block text-[10px] font-bold text-slate-300 mb-1">اللقب (للرقمنة):</label>
+            <input type="text" id="sqe-lastname-input" oninput="syncSqeFullNameFromSplit()" placeholder="اللقب" class="w-full bg-[#031820] border border-emerald-800 rounded-xl px-2.5 py-1.5 text-white font-bold">
+          </div>
+          <div>
+            <label for="sqe-firstname-input" class="block text-[10px] font-bold text-slate-300 mb-1">الاسم (للرقمنة):</label>
+            <input type="text" id="sqe-firstname-input" oninput="syncSqeFullNameFromSplit()" placeholder="الاسم" class="w-full bg-[#031820] border border-emerald-800 rounded-xl px-2.5 py-1.5 text-white font-bold">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="sqe-nin-input" class="block text-[10px] font-bold text-slate-300 mb-1">رقم التعريف الوطني NIN (اختياري):</label>
+            <input type="text" id="sqe-nin-input" dir="ltr" placeholder="اختياري..." class="w-full bg-[#031820] border border-emerald-800 rounded-xl px-2.5 py-1.5 text-cyan-200 font-mono text-[11px]">
+          </div>
+          <div>
+            <label for="sqe-dob-input" class="block text-[10px] font-bold text-slate-300 mb-1">تاريخ الميلاد (اختياري):</label>
+            <input type="text" id="sqe-dob-input" dir="ltr" placeholder="YYYY-MM-DD" class="w-full bg-[#031820] border border-emerald-800 rounded-xl px-2.5 py-1.5 text-cyan-200 font-mono text-[11px]">
+          </div>
+        </div>
+      </div>
+
+      <div id="sqe-replace-options" class="hidden iyad-subpanel bg-amber-950/30 border border-amber-500/60 rounded-2xl p-3 space-y-2">
+        <div class="text-[11px] font-black text-amber-300">خيارات النقاط والمواظبة عند الاستبدال:</div>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="sqe-reset-scope" value="keep" checked class="accent-emerald-400">
+          <span class="text-emerald-200 font-bold">الاحتفاظ بجميع النقاط والمواظبة المدرجة (تبديل الهوية فقط)</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="sqe-reset-scope" value="reset-active" class="accent-amber-400">
+          <span class="text-amber-200 font-bold">تصفير نقاط ومواظبة هذا التلميذ في الفصل الحالي فقط</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="sqe-reset-scope" value="reset-all" class="accent-rose-400">
+          <span class="text-rose-300 font-bold">تصفير نقاط ومواظبة هذا التلميذ في الفصول الثلاثة (T1, T2, T3)</span>
+        </label>
+      </div>
+
+      <div id="sqe-data-badge" class="iyad-subpanel bg-[#041922] border border-emerald-800/70 rounded-xl px-3 py-2 text-[11px] text-emerald-200"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-800/80 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="quickEditMoveStudent(-1)" title="نقل لأعلى" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-black">▲</button>
+          <button type="button" onclick="quickEditMoveStudent(1)" title="نقل لأسفل" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-black">▼</button>
+          <button type="button" onclick="quickEditTriggerSafeDelete()" class="px-2.5 py-1.5 rounded-xl bg-rose-900/90 hover:bg-rose-700 text-white font-bold">🗑️ حذف آمن</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeStudentQuickEditModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 font-bold">إلغاء</button>
+          <button type="button" onclick="saveStudentQuickEditModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black shadow-lg">💾 حفظ التعديل بأمان</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إدارة أسماء التلاميذ الشاملة (إضافة / تعديل / استبدال / ترتيب / حذف آمن وتراجع) -->
+  <div id="student-roster-manager-modal" class="no-print fixed inset-0 z-[60] bg-black/85 hidden items-center justify-center p-3 sm:p-4">
+    <div class="iyad-modal-card bg-[#06232d] border-2 border-cyan-400 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col p-4 sm:p-5 text-xs shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-emerald-800 pb-3 flex-wrap">
+        <div>
+          <h3 class="text-base font-black text-amber-300 flex items-center gap-2"><span>👥</span><span>إدارة أسماء التلاميذ — تعديل، استبدال، إضافة، ترتيب، وحذف آمن</span></h3>
+          <p class="text-[11px] text-emerald-300 mt-0.5">جميع التعديلات تُطبَّق تلقائياً وبأمان على الفصول الثلاثة (T1, T2, T3) مع الحفاظ التام على النقاط والمواظبة.</p>
+        </div>
+        <button type="button" onclick="closeStudentRosterManagerModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-rose-700 text-white font-black">✕</button>
+      </div>
+
+      <!-- شريط اختيار القسم والبحث والترتيب -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2 py-3 border-b border-emerald-800/70">
+        <div class="md:col-span-5">
+          <select id="srm-class-select" onchange="renderStudentRosterManagerList()" class="w-full bg-[#031820] border border-emerald-500 rounded-xl px-3 py-2 text-amber-300 font-black text-xs"></select>
+        </div>
+        <div class="md:col-span-4">
+          <input type="text" id="srm-search-input" oninput="renderStudentRosterManagerList()" placeholder="🔍 بحث باللقب أو الاسم (مثلاً: بوشيبة)..." class="w-full bg-[#031820] border border-emerald-700 rounded-xl px-3 py-2 text-white font-bold text-xs">
+        </div>
+        <div class="md:col-span-3 flex items-center justify-end gap-1.5 flex-wrap">
+          <span id="srm-count-badge" class="px-2.5 py-1.5 rounded-xl bg-emerald-950 border border-emerald-700 text-emerald-300 font-black">0 تلميذ</span>
+          <button type="button" onclick="sortRosterAlphabeticallyFromManager()" title="ترتيب أبجدي مع الحفاظ التام على النقاط" class="px-2.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-black">🔤 أبجدي</button>
+          <button type="button" id="srm-undo-btn" onclick="undoLastStudentDeletion()" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black">↩️ تراجع عن الحذف</button>
+        </div>
+      </div>
+
+      <!-- شريط إضافة تلميذ جديد مع اختيار الموضع -->
+      <div class="iyad-subpanel bg-[#041922] border border-emerald-700/60 rounded-2xl p-2.5 my-2.5 flex items-center gap-2 flex-wrap">
+        <span class="font-black text-emerald-300">➕ إضافة تلميذ:</span>
+        <input type="text" id="srm-add-fullname" placeholder="اللقب والاسم الكامل..." class="flex-1 min-w-[170px] bg-[#031820] border border-emerald-700 rounded-xl px-3 py-1.5 text-white font-bold">
+        <select id="srm-add-position" onchange="toggleSrmCustomRankInput()" class="bg-[#031820] border border-emerald-700 rounded-xl px-2.5 py-1.5 text-emerald-200 font-bold">
+          <option value="end">في نهاية القائمة</option>
+          <option value="start">في بداية القائمة (رقم 1)</option>
+          <option value="at">في رتبة محددة...</option>
+        </select>
+        <input type="number" id="srm-add-rank" min="1" value="1" placeholder="الرتبة" class="hidden w-16 bg-[#031820] border border-amber-500 rounded-xl px-2 py-1.5 text-amber-300 font-black text-center latin-nums">
+        <button type="button" onclick="addStudentFromRosterManager()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">➕ إدراج</button>
+      </div>
+
+      <!-- جدول التلاميذ -->
+      <div class="flex-1 overflow-y-auto border border-emerald-800/70 rounded-2xl">
+        <table class="w-full text-right text-xs border-collapse">
+          <thead class="sticky top-0 z-10 bg-[#041d24] text-amber-300 font-black">
+            <tr>
+              <th class="p-2 border-b border-emerald-800 text-center w-12">ر.ت</th>
+              <th class="p-2 border-b border-emerald-800">اللقب والاسم</th>
+              <th class="p-2 border-b border-emerald-800 text-center w-36">حالة النقاط (3 فصول)</th>
+              <th class="p-2 border-b border-emerald-800 text-center w-36">الترتيب</th>
+              <th class="p-2 border-b border-emerald-800 text-center w-44">إجراءات آمنة</th>
+            </tr>
+          </thead>
+          <tbody id="srm-table-body" class="divide-y divide-emerald-900/60"></tbody>
+        </table>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 text-[11px] text-emerald-200">
+        <span>💡 تلميح: يمكنك أيضاً النقر مرتين على اسم أي تلميذ مباشرة داخل دفتر التنقيط أو المواظبة للتعديل الفوري.</span>
+        <button type="button" onclick="closeStudentRosterManagerModal()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد الحذف الآمن للتلميذ -->
+  <div id="student-safe-delete-modal" class="no-print fixed inset-0 z-[80] bg-black/85 hidden items-center justify-center p-4">
+    <div class="iyad-modal-card bg-[#06232d] border-2 border-rose-500 rounded-3xl max-w-md w-full p-5 text-xs space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-rose-800/70 pb-2">
+        <h3 class="text-sm font-black text-rose-400 flex items-center gap-1.5"><span>🛡️</span><span>تأكيد الحذف الآمن للتلميذ</span></h3>
+        <button type="button" onclick="closeStudentSafeDeleteModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-white font-bold">✕</button>
+      </div>
+      <input type="hidden" id="ssd-class-id" value="">
+      <input type="hidden" id="ssd-student-id" value="">
+      <p class="text-sm text-white font-bold">هل تريد حذف التلميذ: <span id="ssd-student-name" class="text-amber-300 font-black"></span>؟</p>
+      <div id="ssd-impact-summary" class="iyad-subpanel bg-rose-950/30 border border-rose-700/60 rounded-2xl p-3 text-[11px] text-rose-200 space-y-1"></div>
+      <p class="text-[11px] text-emerald-300 font-bold">✅ بيانات ونقاط باقي تلاميذ القسم محمية تماماً ولن تنزاح أو تتأثر، وسيظهر لك زر فوري للتراجع عن الحذف.</p>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-emerald-800/70">
+        <button type="button" onclick="closeStudentSafeDeleteModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold">إلغاء</button>
+        <button type="button" onclick="confirmSafeDeleteStudent()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black shadow">🗑️ تأكيد الحذف الآمن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط التراجع الفوري عن الحذف -->
+  <div id="iyad-undo-delete-banner" class="no-print hidden">
+    <div class="bg-[#041d24] border-2 border-amber-400 rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between gap-3 flex-wrap text-xs">
+      <div class="flex items-center gap-2 text-white font-bold">
+        <span class="text-base">🛡️</span>
+        <span id="iyad-undo-delete-message">تم حذف التلميذ بأمان مع حماية بيانات باقي القسم.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="undoLastStudentDeletion()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black shadow">↩️ تراجع عن الحذف</button>
+        <button type="button" onclick="dismissUndoDeleteBanner()" class="px-2 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-bold">✕</button>
+      </div>
+    </div>
+  </div>
+
   <div id="excel-import-modal" class="no-print fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4">
     <div class="bg-[#062c38] border-2 border-emerald-500 rounded-3xl max-w-lg w-full p-5 text-xs space-y-3">
       <div class="flex justify-between"><h3 class="font-black text-amber-300">📥 استيراد قائمة تلاميذ</h3><button type="button" onclick="closeExcelImportModal()">✕</button></div>
@@ -15084,7 +15354,7 @@ body.light-mode .cs-bar-track { background: rgb(226, 232, 240); }
         return `
           <tr>
             <td class="p-1 border border-emerald-900/60 latin-nums font-bold text-emerald-300">${idx + 1}</td>
-            <td class="p-1 border border-emerald-900/60 text-right pr-2 font-bold text-white whitespace-nowrap">${st.name}</td>
+            <td ondblclick="openStudentQuickEditModal('${cls.id}', ${st.id})" title="انقر مرتين لتعديل الاسم أو استبدال التلميذ" class="iyad-student-name-cell p-1 border border-emerald-900/60 text-right pr-2 font-bold text-white whitespace-nowrap"><div class="iyad-student-name-wrap"><span class="iyad-student-name-text">${escapeHtmlAttr(st.name)}</span><button type="button" onclick="event.stopPropagation(); openStudentQuickEditModal('${cls.id}', ${st.id})" title="تعديل الاسم أو استبدال التلميذ" class="iyad-edit-student-btn no-print">✏️</button></div></td>
             ${cells}
             <td class="p-1 border border-emerald-900/60 latin-nums text-rose-400 font-black">${st.unjustified || 0}</td>
             <td class="p-1 border border-emerald-900/60 latin-nums text-emerald-400 font-bold">${st.justified || 0}</td>
@@ -15142,7 +15412,7 @@ body.light-mode .cs-bar-track { background: rgb(226, 232, 240); }
         return `
           <tr>
             <td class="p-1 border border-emerald-900/60 latin-nums font-bold text-emerald-300">${idx + 1}</td>
-            <td class="p-1 border border-emerald-900/60 text-right pr-2 font-bold text-white whitespace-nowrap" title="NIN: ${st.nin || ''}">${st.name}</td>
+            <td ondblclick="openStudentQuickEditModal('${cls.id}', ${st.id})" title="NIN: ${escapeHtmlAttr(st.nin || '')} — انقر مرتين لتعديل الاسم أو استبدال التلميذ" class="iyad-student-name-cell p-1 border border-emerald-900/60 text-right pr-2 font-bold text-white whitespace-nowrap"><div class="iyad-student-name-wrap"><span class="iyad-student-name-text">${escapeHtmlAttr(st.name)}</span><button type="button" onclick="event.stopPropagation(); openStudentQuickEditModal('${cls.id}', ${st.id})" title="تعديل الاسم أو استبدال التلميذ" class="iyad-edit-student-btn no-print">✏️</button></div></td>
             <td class="p-0.5 border border-emerald-900/60"><input type="number" step="0.25" min="0" max="3" value="${st.discipline}" onchange="updateGb('${cls.id}', ${st.id}, 'discipline', this.value)" class="editable-input w-11 bg-transparent text-center text-white latin-nums rounded py-0.5"></td>
             <td class="p-0.5 border border-emerald-900/60"><input type="number" step="0.25" min="0" max="5" value="${st.notebook}" onchange="updateGb('${cls.id}', ${st.id}, 'notebook', this.value)" class="editable-input w-11 bg-transparent text-center text-white latin-nums rounded py-0.5"></td>
             <td class="p-0.5 border border-emerald-900/60"><input type="number" step="0.25" min="0" max="4" value="${st.interaction}" onchange="updateGb('${cls.id}', ${st.id}, 'interaction', this.value)" class="editable-input w-11 bg-transparent text-center text-white latin-nums rounded py-0.5"></td>
@@ -15176,12 +15446,7 @@ body.light-mode .cs-bar-track { background: rgb(226, 232, 240); }
     }
 
     function deleteStudentFromClass(classId, studentId) {
-      appData.attendance[classId] = (appData.attendance[classId] || []).filter(s => s.id !== studentId);
-      appData.gradebook[classId] = (appData.gradebook[classId] || []).filter(s => s.id !== studentId);
-      saveToLocalStorage();
-      renderAttendanceClassTable(classId);
-      renderGradebookClassTable(classId);
-      renderOverviewTable();
+      openStudentSafeDeleteModal(classId, studentId);
     }
 
     function fillSampleTestData() {
@@ -15551,18 +15816,10 @@ body.light-mode .cs-bar-track { background: rgb(226, 232, 240); }
     function confirmAddStudentModal() {
       const name = document.getElementById('add-student-name-input').value.trim();
       const cid = (currentDashboardTab === 'gradebook' ? document.getElementById('gradebook-class-select')?.value : document.getElementById('attendance-class-select')?.value) || getActiveClassesConfig()[0].id;
-      const cls = getActiveClassesConfig().find(c => c.id === cid) || getActiveClassesConfig()[0];
       if (!name) return;
-      const parts = name.split(' ');
-      const nextId = (appData.attendance[cid] || []).length + 1;
-      appData.attendance[cid].push({ id: nextId, name, lastName: parts[0] || '', firstName: parts.slice(1).join(' ') || '', sessions: Array(cls.sessionsCount).fill(''), unjustified: 0, justified: 0, late: 0, score: '4.00' });
-      appData.gradebook[cid].push({ id: nextId, name, lastName: parts[0] || '', firstName: parts.slice(1).join(' ') || '', nin: '', dob: '', discipline: '', notebook: '', interaction: '', attendance: '', homework: '', continuousSum: '', quiz: '', exam: '', finalAvg: '', notes: '' });
+      addStudentAcrossTerms(cid, name, 'end');
       document.getElementById('add-student-name-input').value = '';
-      saveToLocalStorage();
       closeAddStudentModal();
-      renderAttendanceClassTable(cid);
-      renderGradebookClassTable(cid);
-      renderOverviewTable();
     }
 
     function openExcelImportModal() { const m = document.getElementById('excel-import-modal'); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
@@ -18187,6 +18444,755 @@ body.light-mode .cs-bar-track { background: rgb(226, 232, 240); }
         saveStandaloneSiteUrl(appData.standaloneSiteUrl);
       }
       handleDirectUrlLaunchParams();
+    }
+
+    // =========================================================================
+    // نظام إدارة أسماء التلاميذ المتكامل (تعديل / استبدال / إضافة / ترتيب / حذف آمن وتراجع)
+    // يحفظ النقاط والمواظبة بنسبة 100% عبر الفصول الثلاثة (T1, T2, T3)
+    // =========================================================================
+    const ALL_ACADEMIC_TERMS = ['T1', 'T2', 'T3'];
+    window.__iyadRosterUndoStack = window.__iyadRosterUndoStack || [];
+    let __iyadUndoBannerTimer = null;
+
+    function normalizeArabicSpaces(str) {
+      return String(str || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function parseArabicStudentName(fullName, explicitLastName, explicitFirstName) {
+      const cleanLast = normalizeArabicSpaces(explicitLastName);
+      const cleanFirst = normalizeArabicSpaces(explicitFirstName);
+      const cleanFull = normalizeArabicSpaces(fullName);
+      if (cleanLast || cleanFirst) {
+        const combined = normalizeArabicSpaces(`${cleanLast} ${cleanFirst}`);
+        return {
+          name: cleanFull || combined,
+          lastName: cleanLast || (cleanFull.split(' ')[0] || ''),
+          firstName: cleanFirst || cleanFull.split(' ').slice(1).join(' ')
+        };
+      }
+      const parts = cleanFull.split(' ');
+      return {
+        name: cleanFull,
+        lastName: parts[0] || '',
+        firstName: parts.slice(1).join(' ') || ''
+      };
+    }
+
+    function createEmptyAttendanceRecord(cls, base) {
+      return {
+        id: base.id,
+        nin: base.nin || '',
+        lastName: base.lastName || '',
+        firstName: base.firstName || '',
+        dob: base.dob || '',
+        name: base.name || '',
+        sessions: Array((cls && cls.sessionsCount) || 12).fill(''),
+        unjustified: 0,
+        justified: 0,
+        late: 0,
+        score: '4.00'
+      };
+    }
+
+    function createEmptyGradebookRecord(base) {
+      return {
+        id: base.id,
+        nin: base.nin || '',
+        lastName: base.lastName || '',
+        firstName: base.firstName || '',
+        dob: base.dob || '',
+        name: base.name || '',
+        discipline: '',
+        notebook: '',
+        interaction: '',
+        attendance: '',
+        homework: '',
+        continuousSum: '',
+        quiz: '',
+        exam: '',
+        finalAvg: '',
+        notes: '',
+        guidance: ''
+      };
+    }
+
+    function ensureAllTermsSeededForClass(classId) {
+      ensureTermBucketsInitialized();
+      const ac = getActiveClassesConfig();
+      const cls = ac.find(c => c.id === classId) || ac[0];
+      if (!cls) return null;
+      const activeT = getActiveTermKey();
+
+      // Ensure active term is seeded first
+      if (!appData.attendanceByTerm[activeT]) appData.attendanceByTerm[activeT] = {};
+      if (!appData.gradebookByTerm[activeT]) appData.gradebookByTerm[activeT] = {};
+      appData.attendance = appData.attendanceByTerm[activeT];
+      appData.gradebook = appData.gradebookByTerm[activeT];
+      seedClasses();
+
+      // Canonical roster template from active term (so unvisited terms inherit current roster!)
+      const activeRoster = (appData.gradebookByTerm[activeT][classId] && appData.gradebookByTerm[activeT][classId].length)
+        ? appData.gradebookByTerm[activeT][classId]
+        : (appData.attendanceByTerm[activeT][classId] || []);
+
+      ALL_ACADEMIC_TERMS.forEach(t => {
+        if (!appData.attendanceByTerm[t]) appData.attendanceByTerm[t] = {};
+        if (!appData.gradebookByTerm[t]) appData.gradebookByTerm[t] = {};
+
+        if (!Array.isArray(appData.attendanceByTerm[t][classId]) || appData.attendanceByTerm[t][classId].length === 0) {
+          appData.attendanceByTerm[t][classId] = activeRoster.map(st => createEmptyAttendanceRecord(cls, st));
+        }
+        if (!Array.isArray(appData.gradebookByTerm[t][classId]) || appData.gradebookByTerm[t][classId].length === 0) {
+          appData.gradebookByTerm[t][classId] = activeRoster.map(st => createEmptyGradebookRecord(st));
+        }
+      });
+
+      appData.attendance = appData.attendanceByTerm[activeT];
+      appData.gradebook = appData.gradebookByTerm[activeT];
+      return cls;
+    }
+
+    function getNextSafeStudentId(classId) {
+      let maxId = 0;
+      ALL_ACADEMIC_TERMS.forEach(t => {
+        ((appData.attendanceByTerm[t] && appData.attendanceByTerm[t][classId]) || []).forEach(s => {
+          const n = Number(s.id) || 0;
+          if (n > maxId) maxId = n;
+        });
+        ((appData.gradebookByTerm[t] && appData.gradebookByTerm[t][classId]) || []).forEach(s => {
+          const n = Number(s.id) || 0;
+          if (n > maxId) maxId = n;
+        });
+      });
+      return maxId + 1;
+    }
+
+    function getStudentTermsDataSummary(classId, studentId) {
+      ensureAllTermsSeededForClass(classId);
+      const summary = { gradedTerms: [], attendanceTerms: [], totalMarksCount: 0, totalAbsences: 0 };
+      const termNames = { T1: 'ف1', T2: 'ف2', T3: 'ف3' };
+      ALL_ACADEMIC_TERMS.forEach(t => {
+        const gb = (appData.gradebookByTerm[t][classId] || []).find(s => s.id === studentId);
+        const att = (appData.attendanceByTerm[t][classId] || []).find(s => s.id === studentId);
+        if (gb) {
+          const fields = ['discipline', 'notebook', 'interaction', 'attendance', 'homework', 'quiz', 'exam'];
+          const filled = fields.filter(f => gb[f] !== '' && gb[f] != null).length;
+          if (filled > 0 || (gb.finalAvg !== '' && gb.finalAvg != null)) {
+            summary.gradedTerms.push(`${termNames[t]}${gb.finalAvg ? ` (${gb.finalAvg})` : ''}`);
+            summary.totalMarksCount += filled;
+          }
+        }
+        if (att) {
+          const marks = (att.unjustified || 0) + (att.justified || 0) + (att.late || 0);
+          if (marks > 0) {
+            summary.attendanceTerms.push(`${termNames[t]} (${marks})`);
+            summary.totalAbsences += marks;
+          }
+        }
+      });
+      return summary;
+    }
+
+    function refreshAllStudentDependentViews(classId) {
+      const activeT = getActiveTermKey();
+      appData.attendance = appData.attendanceByTerm[activeT];
+      appData.gradebook = appData.gradebookByTerm[activeT];
+      saveToLocalStorage(true);
+
+      const attSel = document.getElementById('attendance-class-select')?.value || classId;
+      const gbSel = document.getElementById('gradebook-class-select')?.value || classId;
+      renderAttendanceClassTable(attSel);
+      renderGradebookClassTable(gbSel);
+      renderOverviewTable();
+      if (typeof renderClassesCards === 'function') renderClassesCards();
+      if (typeof currentDashboardTab !== 'undefined') {
+        if (currentDashboardTab === 'council' && typeof initCouncilTab === 'function') initCouncilTab();
+        else if (currentDashboardTab === 'summons' && typeof initSummonsTab === 'function') initSummonsTab();
+      }
+      const srmModal = document.getElementById('student-roster-manager-modal');
+      if (srmModal && !srmModal.classList.contains('hidden')) {
+        renderStudentRosterManagerList();
+      }
+      updateRosterUndoButtons();
+    }
+
+    function renameOrReplaceStudentAcrossTerms(classId, studentId, payload) {
+      const cls = ensureAllTermsSeededForClass(classId);
+      if (!cls) return false;
+      const parsed = parseArabicStudentName(payload.fullName, payload.lastName, payload.firstName);
+      if (!parsed.name) return false;
+
+      const activeT = getActiveTermKey();
+      const mode = payload.mode || 'rename'; // 'rename' | 'replace'
+      const resetScope = payload.resetScope || 'keep'; // 'keep' | 'reset-active' | 'reset-all'
+      let oldName = '';
+
+      // Snapshot before destructive reset so it can be undone too
+      if (mode === 'replace' && resetScope !== 'keep') {
+        const snapAtt = {};
+        const snapGb = {};
+        ALL_ACADEMIC_TERMS.forEach(t => {
+          const a = (appData.attendanceByTerm[t][classId] || []).find(s => s.id === studentId);
+          const g = (appData.gradebookByTerm[t][classId] || []).find(s => s.id === studentId);
+          if (a) snapAtt[t] = JSON.parse(JSON.stringify(a));
+          if (g) snapGb[t] = JSON.parse(JSON.stringify(g));
+        });
+        window.__iyadRosterUndoStack.push({
+          type: 'replace-reset',
+          classId,
+          studentId,
+          studentName: (snapGb[activeT] && snapGb[activeT].name) || (snapAtt[activeT] && snapAtt[activeT].name) || '',
+          attByTerm: snapAtt,
+          gbByTerm: snapGb
+        });
+        if (window.__iyadRosterUndoStack.length > 15) window.__iyadRosterUndoStack.shift();
+      }
+
+      ALL_ACADEMIC_TERMS.forEach(t => {
+        const attList = appData.attendanceByTerm[t][classId] || [];
+        const gbList = appData.gradebookByTerm[t][classId] || [];
+        const attSt = attList.find(s => s.id === studentId);
+        const gbSt = gbList.find(s => s.id === studentId);
+
+        if (attSt) {
+          if (!oldName) oldName = attSt.name || '';
+          attSt.name = parsed.name;
+          attSt.lastName = parsed.lastName;
+          attSt.firstName = parsed.firstName;
+          if (payload.nin !== undefined) attSt.nin = normalizeArabicSpaces(payload.nin);
+          if (payload.dob !== undefined) attSt.dob = normalizeArabicSpaces(payload.dob);
+
+          const shouldReset = mode === 'replace' && (resetScope === 'reset-all' || (resetScope === 'reset-active' && t === activeT));
+          if (shouldReset) {
+            attSt.sessions = Array(cls.sessionsCount || 12).fill('');
+            attSt.unjustified = 0;
+            attSt.justified = 0;
+            attSt.late = 0;
+            attSt.score = '4.00';
+          }
+        }
+
+        if (gbSt) {
+          if (!oldName) oldName = gbSt.name || '';
+          gbSt.name = parsed.name;
+          gbSt.lastName = parsed.lastName;
+          gbSt.firstName = parsed.firstName;
+          if (payload.nin !== undefined) gbSt.nin = normalizeArabicSpaces(payload.nin);
+          if (payload.dob !== undefined) gbSt.dob = normalizeArabicSpaces(payload.dob);
+
+          const shouldReset = mode === 'replace' && (resetScope === 'reset-all' || (resetScope === 'reset-active' && t === activeT));
+          if (shouldReset) {
+            gbSt.discipline = '';
+            gbSt.notebook = '';
+            gbSt.interaction = '';
+            gbSt.attendance = '';
+            gbSt.homework = '';
+            gbSt.continuousSum = '';
+            gbSt.quiz = '';
+            gbSt.exam = '';
+            gbSt.finalAvg = '';
+            gbSt.notes = '';
+            gbSt.guidance = '';
+            gbSt.guidanceManual = false;
+          }
+        }
+      });
+
+      // Keep supportCases student names synced if any match oldName in same class
+      if (oldName && oldName !== parsed.name && Array.isArray(appData.supportCases)) {
+        appData.supportCases.forEach(c => {
+          if (c && c.studentName === oldName && (!c.classId || c.classId === classId)) {
+            c.studentName = parsed.name;
+          }
+        });
+      }
+
+      refreshAllStudentDependentViews(classId);
+      if (mode === 'replace' && resetScope !== 'keep') {
+        showUndoDeleteBanner(`تم استبدال «${oldName}» بـ «${parsed.name}» مع تصفير نقاطه فقط.`);
+      } else if (typeof showCustomToast === 'function') {
+        showCustomToast(`✅ تم تحديث الاسم إلى «${parsed.name}» مع الحفاظ التام على جميع النقاط والمواظبة عبر الفصول الثلاثة.`, 'success');
+      }
+      return true;
+    }
+
+    function addStudentAcrossTerms(classId, fullName, positionMode = 'end', targetRank = 1) {
+      const cls = ensureAllTermsSeededForClass(classId);
+      if (!cls) return null;
+      const parsed = parseArabicStudentName(fullName);
+      if (!parsed.name) return null;
+
+      const newId = getNextSafeStudentId(classId);
+      const base = { id: newId, name: parsed.name, lastName: parsed.lastName, firstName: parsed.firstName, nin: '', dob: '' };
+
+      ALL_ACADEMIC_TERMS.forEach(t => {
+        const attList = appData.attendanceByTerm[t][classId];
+        const gbList = appData.gradebookByTerm[t][classId];
+        let insertIdx = attList.length;
+        if (positionMode === 'start') insertIdx = 0;
+        else if (positionMode === 'at') {
+          const r = parseInt(targetRank, 10);
+          insertIdx = isNaN(r) ? attList.length : Math.max(0, Math.min(attList.length, r - 1));
+        }
+        attList.splice(insertIdx, 0, createEmptyAttendanceRecord(cls, base));
+        gbList.splice(insertIdx, 0, createEmptyGradebookRecord(base));
+      });
+
+      refreshAllStudentDependentViews(classId);
+      if (typeof showCustomToast === 'function') {
+        showCustomToast(`✅ تمت إضافة التلميذ «${parsed.name}» بنجاح عبر الفصول الثلاثة دون التأثير على نقاط باقي القسم.`, 'success');
+      }
+      return newId;
+    }
+
+    function applyOrderedStudentIdsAcrossTerms(classId, orderedIds) {
+      ensureAllTermsSeededForClass(classId);
+      const rankMap = new Map();
+      orderedIds.forEach((id, idx) => rankMap.set(id, idx));
+
+      ALL_ACADEMIC_TERMS.forEach(t => {
+        const sortByOrder = (arr) => {
+          return arr.slice().sort((a, b) => {
+            const ra = rankMap.has(a.id) ? rankMap.get(a.id) : 999999;
+            const rb = rankMap.has(b.id) ? rankMap.get(b.id) : 999999;
+            return ra - rb;
+          });
+        };
+        appData.attendanceByTerm[t][classId] = sortByOrder(appData.attendanceByTerm[t][classId] || []);
+        appData.gradebookByTerm[t][classId] = sortByOrder(appData.gradebookByTerm[t][classId] || []);
+      });
+      refreshAllStudentDependentViews(classId);
+    }
+
+    function moveStudentInClass(classId, studentId, delta) {
+      ensureAllTermsSeededForClass(classId);
+      const activeT = getActiveTermKey();
+      const list = appData.gradebookByTerm[activeT][classId] || [];
+      const curIdx = list.findIndex(s => s.id === studentId);
+      if (curIdx === -1) return false;
+      const newIdx = curIdx + delta;
+      if (newIdx < 0 || newIdx >= list.length) return false;
+
+      const ids = list.map(s => s.id);
+      const [moved] = ids.splice(curIdx, 1);
+      ids.splice(newIdx, 0, moved);
+      applyOrderedStudentIdsAcrossTerms(classId, ids);
+      return true;
+    }
+
+    function moveStudentToRank(classId, studentId, targetRank) {
+      ensureAllTermsSeededForClass(classId);
+      const activeT = getActiveTermKey();
+      const list = appData.gradebookByTerm[activeT][classId] || [];
+      const curIdx = list.findIndex(s => s.id === studentId);
+      if (curIdx === -1) return false;
+      const r = parseInt(targetRank, 10);
+      if (isNaN(r)) return false;
+      const clampedIdx = Math.max(0, Math.min(list.length - 1, r - 1));
+      if (clampedIdx === curIdx) return false;
+
+      const ids = list.map(s => s.id);
+      const [moved] = ids.splice(curIdx, 1);
+      ids.splice(clampedIdx, 0, moved);
+      applyOrderedStudentIdsAcrossTerms(classId, ids);
+      return true;
+    }
+
+    function sortClassStudentsAlphabetically(classId) {
+      ensureAllTermsSeededForClass(classId);
+      const activeT = getActiveTermKey();
+      const list = (appData.gradebookByTerm[activeT][classId] || []).slice();
+      list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ar'));
+      applyOrderedStudentIdsAcrossTerms(classId, list.map(s => s.id));
+      if (typeof showCustomToast === 'function') {
+        showCustomToast('✅ تم ترتيب أسماء القسم أبجدياً مع الاحتفاظ بنقاط ومواظبة كل تلميذ عبر الفصول الثلاثة.', 'success');
+      }
+    }
+
+    function executeSafeDeleteStudentAcrossTerms(classId, studentId) {
+      ensureAllTermsSeededForClass(classId);
+      const activeT = getActiveTermKey();
+      const snapshot = {
+        type: 'delete',
+        classId,
+        studentId,
+        studentName: '',
+        indexByTerm: {},
+        attByTerm: {},
+        gbByTerm: {},
+        deletedAt: Date.now()
+      };
+
+      ALL_ACADEMIC_TERMS.forEach(t => {
+        const attList = appData.attendanceByTerm[t][classId] || [];
+        const gbList = appData.gradebookByTerm[t][classId] || [];
+        const attIdx = attList.findIndex(s => s.id === studentId);
+        const gbIdx = gbList.findIndex(s => s.id === studentId);
+        if (attIdx !== -1) {
+          if (!snapshot.studentName) snapshot.studentName = attList[attIdx].name || '';
+          snapshot.attByTerm[t] = JSON.parse(JSON.stringify(attList[attIdx]));
+          snapshot.indexByTerm[t] = attIdx;
+          attList.splice(attIdx, 1);
+        }
+        if (gbIdx !== -1) {
+          if (!snapshot.studentName) snapshot.studentName = gbList[gbIdx].name || '';
+          snapshot.gbByTerm[t] = JSON.parse(JSON.stringify(gbList[gbIdx]));
+          if (snapshot.indexByTerm[t] === undefined) snapshot.indexByTerm[t] = gbIdx;
+          gbList.splice(gbIdx, 1);
+        }
+      });
+
+      if (!snapshot.studentName && !Object.keys(snapshot.attByTerm).length && !Object.keys(snapshot.gbByTerm).length) {
+        return false;
+      }
+
+      window.__iyadRosterUndoStack.push(snapshot);
+      if (window.__iyadRosterUndoStack.length > 15) window.__iyadRosterUndoStack.shift();
+
+      refreshAllStudentDependentViews(classId);
+      showUndoDeleteBanner(`تم حذف «${snapshot.studentName}» بأمان مع حماية بيانات باقي القسم.`);
+      return true;
+    }
+
+    function undoLastStudentDeletion() {
+      if (!window.__iyadRosterUndoStack || window.__iyadRosterUndoStack.length === 0) return false;
+      const snap = window.__iyadRosterUndoStack.pop();
+      ensureAllTermsSeededForClass(snap.classId);
+
+      if (snap.type === 'delete') {
+        ALL_ACADEMIC_TERMS.forEach(t => {
+          const attList = appData.attendanceByTerm[t][snap.classId] || [];
+          const gbList = appData.gradebookByTerm[t][snap.classId] || [];
+          const idx = typeof snap.indexByTerm[t] === 'number' ? snap.indexByTerm[t] : attList.length;
+          if (snap.attByTerm[t] && !attList.some(s => s.id === snap.studentId)) {
+            attList.splice(Math.min(idx, attList.length), 0, JSON.parse(JSON.stringify(snap.attByTerm[t])));
+          }
+          if (snap.gbByTerm[t] && !gbList.some(s => s.id === snap.studentId)) {
+            gbList.splice(Math.min(idx, gbList.length), 0, JSON.parse(JSON.stringify(snap.gbByTerm[t])));
+          }
+        });
+      } else if (snap.type === 'replace-reset') {
+        ALL_ACADEMIC_TERMS.forEach(t => {
+          const attList = appData.attendanceByTerm[t][snap.classId] || [];
+          const gbList = appData.gradebookByTerm[t][snap.classId] || [];
+          const ai = attList.findIndex(s => s.id === snap.studentId);
+          const gi = gbList.findIndex(s => s.id === snap.studentId);
+          if (ai !== -1 && snap.attByTerm[t]) attList[ai] = JSON.parse(JSON.stringify(snap.attByTerm[t]));
+          if (gi !== -1 && snap.gbByTerm[t]) gbList[gi] = JSON.parse(JSON.stringify(snap.gbByTerm[t]));
+        });
+      }
+
+      dismissUndoDeleteBanner();
+      refreshAllStudentDependentViews(snap.classId);
+      if (typeof showCustomToast === 'function') {
+        showCustomToast(`↩️ تم التراجع بنجاح واسترجاع «${snap.studentName}» بكامل نقاطه ومواظبته عبر الفصول الثلاثة.`, 'success');
+      }
+      return true;
+    }
+
+    function showUndoDeleteBanner(message) {
+      const banner = document.getElementById('iyad-undo-delete-banner');
+      const msgEl = document.getElementById('iyad-undo-delete-message');
+      if (msgEl) msgEl.textContent = message;
+      if (banner) banner.classList.remove('hidden');
+      if (__iyadUndoBannerTimer) clearTimeout(__iyadUndoBannerTimer);
+      __iyadUndoBannerTimer = setTimeout(() => {
+        dismissUndoDeleteBanner();
+      }, 16000);
+      updateRosterUndoButtons();
+    }
+
+    function dismissUndoDeleteBanner() {
+      const banner = document.getElementById('iyad-undo-delete-banner');
+      if (banner) banner.classList.add('hidden');
+      if (__iyadUndoBannerTimer) {
+        clearTimeout(__iyadUndoBannerTimer);
+        __iyadUndoBannerTimer = null;
+      }
+    }
+
+    function updateRosterUndoButtons() {
+      const btn = document.getElementById('srm-undo-btn');
+      if (!btn) return;
+      const count = (window.__iyadRosterUndoStack || []).length;
+      if (count > 0) {
+        btn.classList.remove('hidden');
+        btn.textContent = `↩️ تراجع عن الحذف (${count})`;
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    // --- واجهة نافذة التعديل السريع / الاستبدال ---
+    function openStudentQuickEditModal(classId, studentId) {
+      const cls = ensureAllTermsSeededForClass(classId);
+      if (!cls) return;
+      const activeT = getActiveTermKey();
+      const gbSt = (appData.gradebookByTerm[activeT][classId] || []).find(s => s.id === studentId);
+      const attSt = (appData.attendanceByTerm[activeT][classId] || []).find(s => s.id === studentId);
+      const st = gbSt || attSt;
+      if (!st) return;
+
+      const idx = (appData.gradebookByTerm[activeT][classId] || []).findIndex(s => s.id === studentId);
+      document.getElementById('sqe-class-id').value = classId;
+      document.getElementById('sqe-student-id').value = String(studentId);
+      document.getElementById('sqe-context-subtitle').textContent = `القسم: ${cls.name} • الرتبة الحالية: ${idx + 1} • الاسم الحالي: ${st.name}`;
+
+      document.getElementById('sqe-fullname-input').value = st.name || '';
+      const parsed = parseArabicStudentName(st.name, st.lastName, st.firstName);
+      document.getElementById('sqe-lastname-input').value = parsed.lastName || '';
+      document.getElementById('sqe-firstname-input').value = parsed.firstName || '';
+      document.getElementById('sqe-nin-input').value = st.nin || '';
+      document.getElementById('sqe-dob-input').value = st.dob || '';
+
+      const renameRadio = document.getElementById('sqe-mode-rename');
+      if (renameRadio) renameRadio.checked = true;
+      const keepReset = document.querySelector('input[name="sqe-reset-scope"][value="keep"]');
+      if (keepReset) keepReset.checked = true;
+      toggleSqeModeUI();
+
+      const sum = getStudentTermsDataSummary(classId, studentId);
+      const badgeEl = document.getElementById('sqe-data-badge');
+      if (badgeEl) {
+        const gTxt = sum.gradedTerms.length ? `نقاط مدرجة في: ${sum.gradedTerms.join(' ، ')}` : 'لا توجد نقاط مدرجة بعد';
+        const aTxt = sum.attendanceTerms.length ? `مواظبة/غيابات في: ${sum.attendanceTerms.join(' ، ')}` : 'سجل المواظبة نظيف';
+        badgeEl.innerHTML = `<strong class="text-amber-300">🛡️ حماية البيانات عبر الفصول الثلاثة:</strong> ${gTxt} • ${aTxt}.`;
+      }
+
+      const modal = document.getElementById('student-quick-edit-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+          const inp = document.getElementById('sqe-fullname-input');
+          if (inp) { inp.focus(); inp.select(); }
+        }, 40);
+      }
+    }
+
+    function closeStudentQuickEditModal() {
+      const modal = document.getElementById('student-quick-edit-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function toggleSqeModeUI() {
+      const isReplace = document.getElementById('sqe-mode-replace')?.checked;
+      const box = document.getElementById('sqe-replace-options');
+      if (box) box.classList.toggle('hidden', !isReplace);
+    }
+
+    function syncSqeSplitFieldsFromFullName() {
+      const full = normalizeArabicSpaces(document.getElementById('sqe-fullname-input')?.value || '');
+      const parts = full.split(' ');
+      const ln = document.getElementById('sqe-lastname-input');
+      const fn = document.getElementById('sqe-firstname-input');
+      if (ln) ln.value = parts[0] || '';
+      if (fn) fn.value = parts.slice(1).join(' ') || '';
+    }
+
+    function syncSqeFullNameFromSplit() {
+      const ln = normalizeArabicSpaces(document.getElementById('sqe-lastname-input')?.value || '');
+      const fn = normalizeArabicSpaces(document.getElementById('sqe-firstname-input')?.value || '');
+      const full = document.getElementById('sqe-fullname-input');
+      if (full) full.value = normalizeArabicSpaces(`${ln} ${fn}`);
+    }
+
+    function saveStudentQuickEditModal() {
+      const classId = document.getElementById('sqe-class-id')?.value;
+      const studentId = Number(document.getElementById('sqe-student-id')?.value);
+      const fullName = document.getElementById('sqe-fullname-input')?.value || '';
+      const lastName = document.getElementById('sqe-lastname-input')?.value || '';
+      const firstName = document.getElementById('sqe-firstname-input')?.value || '';
+      const nin = document.getElementById('sqe-nin-input')?.value || '';
+      const dob = document.getElementById('sqe-dob-input')?.value || '';
+      const mode = document.getElementById('sqe-mode-replace')?.checked ? 'replace' : 'rename';
+      const resetScope = document.querySelector('input[name="sqe-reset-scope"]:checked')?.value || 'keep';
+
+      if (!normalizeArabicSpaces(fullName) && !normalizeArabicSpaces(lastName)) return;
+      renameOrReplaceStudentAcrossTerms(classId, studentId, {
+        fullName,
+        lastName,
+        firstName,
+        nin,
+        dob,
+        mode,
+        resetScope
+      });
+      closeStudentQuickEditModal();
+    }
+
+    function quickEditMoveStudent(delta) {
+      const classId = document.getElementById('sqe-class-id')?.value;
+      const studentId = Number(document.getElementById('sqe-student-id')?.value);
+      if (moveStudentInClass(classId, studentId, delta)) {
+        openStudentQuickEditModal(classId, studentId);
+      }
+    }
+
+    function quickEditTriggerSafeDelete() {
+      const classId = document.getElementById('sqe-class-id')?.value;
+      const studentId = Number(document.getElementById('sqe-student-id')?.value);
+      closeStudentQuickEditModal();
+      openStudentSafeDeleteModal(classId, studentId);
+    }
+
+    // --- واجهة نافذة الحذف الآمن ---
+    function openStudentSafeDeleteModal(classId, studentId) {
+      const cls = ensureAllTermsSeededForClass(classId);
+      if (!cls) return;
+      const activeT = getActiveTermKey();
+      const st = (appData.gradebookByTerm[activeT][classId] || []).find(s => s.id === studentId)
+        || (appData.attendanceByTerm[activeT][classId] || []).find(s => s.id === studentId);
+      if (!st) return;
+
+      const idx = (appData.gradebookByTerm[activeT][classId] || []).findIndex(s => s.id === studentId);
+      document.getElementById('ssd-class-id').value = classId;
+      document.getElementById('ssd-student-id').value = String(studentId);
+      document.getElementById('ssd-student-name').textContent = `${st.name} (ر.ت ${idx + 1} — ${cls.name})`;
+
+      const sum = getStudentTermsDataSummary(classId, studentId);
+      const impact = document.getElementById('ssd-impact-summary');
+      if (impact) {
+        impact.innerHTML = `
+          <div>• <strong>النقاط المدرجة:</strong> ${sum.gradedTerms.length ? sum.gradedTerms.join(' ، ') : 'لا توجد نقاط مدرجة'}</div>
+          <div>• <strong>سجل المواظبة:</strong> ${sum.attendanceTerms.length ? sum.attendanceTerms.join(' ، ') : 'لا توجد غيابات أو تأخرات'}</div>
+        `;
+      }
+
+      const modal = document.getElementById('student-safe-delete-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeStudentSafeDeleteModal() {
+      const modal = document.getElementById('student-safe-delete-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmSafeDeleteStudent() {
+      const classId = document.getElementById('ssd-class-id')?.value;
+      const studentId = Number(document.getElementById('ssd-student-id')?.value);
+      closeStudentSafeDeleteModal();
+      executeSafeDeleteStudentAcrossTerms(classId, studentId);
+    }
+
+    // --- واجهة نافذة «👥 إدارة الأسماء» الشاملة ---
+    function openStudentRosterManagerModal(preferredClassId) {
+      const ac = getActiveClassesConfig();
+      const sel = document.getElementById('srm-class-select');
+      if (sel) {
+        sel.innerHTML = ac.map(c => `<option value="${c.id}">${escapeHtmlAttr(c.name)} — ${escapeHtmlAttr(c.officialSheetName || c.branch)}</option>`).join('');
+        const fallbackCid = (currentDashboardTab === 'gradebook' ? document.getElementById('gradebook-class-select')?.value : document.getElementById('attendance-class-select')?.value) || (ac[0] && ac[0].id);
+        sel.value = preferredClassId || fallbackCid;
+      }
+      const searchEl = document.getElementById('srm-search-input');
+      if (searchEl) searchEl.value = '';
+      renderStudentRosterManagerList();
+      updateRosterUndoButtons();
+
+      const modal = document.getElementById('student-roster-manager-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeStudentRosterManagerModal() {
+      const modal = document.getElementById('student-roster-manager-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function toggleSrmCustomRankInput() {
+      const pos = document.getElementById('srm-add-position')?.value;
+      const rankInp = document.getElementById('srm-add-rank');
+      if (rankInp) rankInp.classList.toggle('hidden', pos !== 'at');
+    }
+
+    function addStudentFromRosterManager() {
+      const classId = document.getElementById('srm-class-select')?.value;
+      const inp = document.getElementById('srm-add-fullname');
+      const fullName = inp ? inp.value.trim() : '';
+      if (!fullName || !classId) return;
+      const pos = document.getElementById('srm-add-position')?.value || 'end';
+      const rank = document.getElementById('srm-add-rank')?.value || '1';
+      addStudentAcrossTerms(classId, fullName, pos, rank);
+      if (inp) inp.value = '';
+    }
+
+    function sortRosterAlphabeticallyFromManager() {
+      const classId = document.getElementById('srm-class-select')?.value;
+      if (!classId) return;
+      sortClassStudentsAlphabetically(classId);
+    }
+
+    function renderStudentRosterManagerList() {
+      const classId = document.getElementById('srm-class-select')?.value;
+      if (!classId) return;
+      ensureAllTermsSeededForClass(classId);
+      const activeT = getActiveTermKey();
+      const list = appData.gradebookByTerm[activeT][classId] || [];
+      const query = normalizeArabicSpaces(document.getElementById('srm-search-input')?.value || '').toLowerCase();
+
+      const countEl = document.getElementById('srm-count-badge');
+      if (countEl) countEl.textContent = `${list.length} تلميذ`;
+
+      const tbody = document.getElementById('srm-table-body');
+      if (!tbody) return;
+
+      const filtered = list
+        .map((st, idx) => ({ st, idx }))
+        .filter(({ st }) => {
+          if (!query) return true;
+          return `${st.name || ''} ${st.nin || ''}`.toLowerCase().includes(query);
+        });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 font-bold">لا توجد نتائج مطابقة للبحث.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(({ st, idx }) => {
+        const sum = getStudentTermsDataSummary(classId, st.id);
+        const statusHtml = sum.gradedTerms.length
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-600/70 text-emerald-300 font-bold text-[10px]">${escapeHtmlAttr(sum.gradedTerms.join(' | '))}</span>`
+          : `<span class="text-[10px] text-slate-400">دون نقاط بعد</span>`;
+        const isFirst = idx === 0;
+        const isLast = idx === list.length - 1;
+        return `
+          <tr class="hover:bg-emerald-950/35">
+            <td class="p-2 text-center latin-nums font-black text-emerald-300">${idx + 1}</td>
+            <td class="p-2 font-bold text-white">
+              <div>${escapeHtmlAttr(st.name)}</div>
+              ${st.nin ? `<div class="text-[9px] text-cyan-300/80 font-mono">NIN: ${escapeHtmlAttr(st.nin)}</div>` : ''}
+            </td>
+            <td class="p-2 text-center">${statusHtml}</td>
+            <td class="p-2 text-center">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" ${isFirst ? 'disabled' : ''} onclick="moveStudentInClass('${classId}', ${st.id}, -1)" title="رفع لأعلى" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-amber-300 font-black">▲</button>
+                <button type="button" ${isLast ? 'disabled' : ''} onclick="moveStudentInClass('${classId}', ${st.id}, 1)" title="إنزال لأسفل" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-amber-300 font-black">▼</button>
+                <input type="number" min="1" max="${list.length}" value="${idx + 1}" onchange="moveStudentToRank('${classId}', ${st.id}, this.value)" title="اكتب الرتبة الجديدة واضغط Enter" class="w-11 bg-[#031820] border border-emerald-700 rounded px-1 py-0.5 text-center text-amber-300 font-bold latin-nums text-[11px]">
+              </div>
+            </td>
+            <td class="p-2 text-center">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="openStudentQuickEditModal('${classId}', ${st.id})" class="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/60 hover:bg-amber-400 hover:text-slate-950 text-amber-300 font-black text-[11px]">✏️ تعديل / استبدال</button>
+                <button type="button" onclick="openStudentSafeDeleteModal('${classId}', ${st.id})" class="px-2 py-1 rounded-lg bg-rose-900/80 hover:bg-rose-600 text-white font-bold text-[11px]">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     if (document.readyState === 'loading') {
